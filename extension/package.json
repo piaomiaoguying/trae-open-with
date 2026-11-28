@@ -1,0 +1,85 @@
+{
+  "name": "trae-open-with",
+  "displayName": "Trae Open With",
+  "description": "Open Markdown, SVG, images and PDF in a browser; open Office documents in WPS from the Trae/VS Code explorer.",
+  "version": "1.0.0",
+  "publisher": "piaomiaoguying",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:trae-open-with.openBrowser",
+    "onCommand:trae-open-with.openWps"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "trae-open-with.openBrowser",
+        "title": "用浏览器打开"
+      },
+      {
+        "command": "trae-open-with.openWps",
+        "title": "用WPS打开"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Trae Open With",
+      "properties": {
+        "trae-open-with.browserApp": {
+          "type": "string",
+          "default": "Microsoft Edge",
+          "description": "macOS 上用于「用浏览器打开」的 app 名称，例如 Microsoft Edge、Safari、Google Chrome。"
+        },
+        "trae-open-with.wpsApp": {
+          "type": "string",
+          "default": "wpsoffice",
+          "description": "macOS 上用于「用WPS打开」的 app 名称，默认 wpsoffice。"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceLangId == html || resourceLangId == markdown || resourceExtname == .svg || resourceExtname == .png || resourceExtname == .jpg || resourceExtname == .jpeg || resourceExtname == .gif || resourceExtname == .webp || resourceExtname == .bmp || resourceExtname == .ico || resourceExtname == .pdf",
+          "command": "trae-open-with.openBrowser",
+          "group": "navigation"
+        },
+        {
+          "when": "resourceExtname == .pptx || resourceExtname == .ppt || resourceExtname == .pptm || resourceExtname == .potx || resourceExtname == .potm || resourceExtname == .ppsx || resourceExtname == .ppsm || resourceExtname == .dps || resourceExtname == .dpt || resourceExtname == .odp || resourceExtname == .otp || resourceExtname == .docx || resourceExtname == .doc || resourceExtname == .docm || resourceExtname == .dotx || resourceExtname == .dotm || resourceExtname == .rtf || resourceExtname == .wps || resourceExtname == .wpt || resourceExtname == .odt || resourceExtname == .ott || resourceExtname == .xlsx || resourceExtname == .xls || resourceExtname == .xlsm || resourceExtname == .xltx || resourceExtname == .xltm || resourceExtname == .csv || resourceExtname == .tsv || resourceExtname == .et || resourceExtname == .ett || resourceExtname == .ods || resourceExtname == .ots",
+          "command": "trae-open-with.openWps",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "resourceLangId == html || resourceLangId == markdown || resourceExtname == .svg || resourceExtname == .png || resourceExtname == .jpg || resourceExtname == .jpeg || resourceExtname == .gif || resourceExtname == .webp || resourceExtname == .bmp || resourceExtname == .ico || resourceExtname == .pdf",
+          "command": "trae-open-with.openBrowser",
+          "group": "navigation"
+        },
+        {
+          "when": "resourceExtname == .pptx || resourceExtname == .ppt || resourceExtname == .pptm || resourceExtname == .potx || resourceExtname == .potm || resourceExtname == .ppsx || resourceExtname == .ppsm || resourceExtname == .dps || resourceExtname == .dpt || resourceExtname == .odp || resourceExtname == .otp || resourceExtname == .docx || resourceExtname == .doc || resourceExtname == .docm || resourceExtname == .dotx || resourceExtname == .dotm || resourceExtname == .rtf || resourceExtname == .wps || resourceExtname == .wpt || resourceExtname == .odt || resourceExtname == .ott || resourceExtname == .xlsx || resourceExtname == .xls || resourceExtname == .xlsm || resourceExtname == .xltx || resourceExtname == .xltm || resourceExtname == .csv || resourceExtname == .tsv || resourceExtname == .et || resourceExtname == .ett || resourceExtname == .ods || resourceExtname == .ots",
+          "command": "trae-open-with.openWps",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "when": "resourceLangId == html || resourceLangId == markdown || resourceExtname == .svg || resourceExtname == .png || resourceExtname == .jpg || resourceExtname == .jpeg || resourceExtname == .gif || resourceExtname == .webp || resourceExtname == .bmp || resourceExtname == .ico || resourceExtname == .pdf",
+          "command": "trae-open-with.openBrowser",
+          "group": "navigation"
+        },
+        {
+          "when": "resourceExtname == .pptx || resourceExtname == .ppt || resourceExtname == .pptm || resourceExtname == .potx || resourceExtname == .potm || resourceExtname == .ppsx || resourceExtname == .ppsm || resourceExtname == .dps || resourceExtname == .dpt || resourceExtname == .odp || resourceExtname == .otp || resourceExtname == .docx || resourceExtname == .doc || resourceExtname == .docm || resourceExtname == .dotx || resourceExtname == .dotm || resourceExtname == .rtf || resourceExtname == .wps || resourceExtname == .wpt || resourceExtname == .odt || resourceExtname == .ott || resourceExtname == .xlsx || resourceExtname == .xls || resourceExtname == .xlsm || resourceExtname == .xltx || resourceExtname == .xltm || resourceExtname == .csv || resourceExtname == .tsv || resourceExtname == .et || resourceExtname == .ett || resourceExtname == .ods || resourceExtname == .ots",
+          "command": "trae-open-with.openWps",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
